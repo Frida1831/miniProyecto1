@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Evento - GiftSwap</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script defer src="js/app.js"></script>
+</head>
+<body class="evento-bg">
+
+<div class="container vh-100 d-flex align-items-center justify-content-end">
+    <div class="form-card">
+
+        <div id="paso1">
+            <h3>👤 Organizador</h3>
+            <input type="text" id="organizador" class="form-control mt-3" placeholder="Nombre del organizador">
+            <div class="form-check mt-2">
+                <input type="checkbox" id="participa" class="form-check-input">
+                <label>¿Participa en el intercambio?</label>
+            </div>
+            <button class="btn btn-main mt-4" onclick="siguientePaso(2)">Continuar</button>
+        </div>
+
+        <div id="paso2" class="d-none">
+            <h3>👥 Participantes</h3>
+            <div class="input-group mt-3">
+                <input type="text" id="nuevoParticipante" class="form-control" placeholder="Nombre...">
+                <button class="btn btn-main" onclick="agregarParticipante()">Agregar</button>
+            </div>
+            <ul id="listaParticipantes" class="list-group mt-4"></ul>
+            <button class="btn btn-main mt-4" onclick="preguntarExclusiones()">Continuar</button>
+        </div>
+
+        <div id="paso3" class="d-none">
+            <h3>🚫 Exclusiones</h3>
+            <p class="small">Arrastra nombres al recuadro para evitar que se regalen entre sí.</p>
+            <ul id="dragList" class="list-group mt-3"></ul>
+            <div id="dropZone" class="mt-3">Arrastra aquí</div>
+            <ul id="listaExclusiones" class="list-group mt-3"></ul>
+            <button class="btn btn-main mt-4" onclick="siguientePaso(4)">Continuar</button>
+        </div>
+
+        <div id="paso4" class="d-none">
+            <h3>🎈 ¿Qué celebramos?</h3>
+            <select id="tipoEvento" class="form-control mt-3" onchange="toggleOtroEvento()">
+                <option value="Navidad">Navidad</option>
+                <option value="Intercambio de Oficina">Intercambio de Oficina</option>
+                <option value="Amigo Invisible">Amigo Invisible</option>
+                <option value="otro">Mostrar más (Capturar otro)...</option>
+            </select>
+            <input type="text" id="eventoNombre" class="form-control mt-3 d-none" placeholder="Nombre de la celebración">
+            <button class="btn btn-main mt-4" onclick="siguientePaso(5)">Siguiente</button>
+        </div>
+
+        <div id="paso5" class="d-none">
+            <h3>📅 Fecha del Evento</h3>
+            <p class="small text-muted">Sugerencias:</p>
+            <div class="d-flex gap-2 mb-3 flex-wrap">
+                <button class="btn btn-sm btn-outline-secondary" onclick="setFecha('2026-12-24')">Nochebuena</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="setFecha('2026-12-31')">Fin de Año</button>
+            </div>
+            <input type="date" id="fecha" class="form-control">
+            <button class="btn btn-main mt-4" onclick="siguientePaso(6)">Siguiente</button>
+        </div>
+
+        <div id="paso6" class="d-none">
+            <h3>💰 Presupuesto</h3>
+            <select id="presupuestoSelect" class="form-control mt-3" onchange="toggleOtroPresupuesto()">
+                <option value="100">$100</option>
+                <option value="200">$200</option>
+                <option value="500">$500</option>
+                <option value="1000">$1000</option>
+                <option value="otro">Capturar otra cantidad...</option>
+            </select>
+            <input type="number" id="presupuestoCustom" class="form-control mt-3 d-none" placeholder="Escribe la cantidad">
+            
+            <button onclick="guardarEvento()" class="btn btn-main w-100 mt-4">Guardar Todo</button>
+            <button onclick="verResumenLocal()" class="btn btn-info w-100 mt-2 text-white" style="background-color: #5bc0de; border: none;">Ver Datos Guardados</button>
+            <a href="sorteo.html" class="btn btn-success w-100 mt-2">Ir al Sorteo</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
